@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+assets/raw/
+characters/*/raw/
+characters/*/qa_sheet.png
+.env
+*.local.json

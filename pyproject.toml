@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chibi-pet-forge"
+version = "0.1.0"
+description = "Open-source Gemini-powered desktop pet forge & multi-pet AI banter runtime."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["PyQt5>=5.15.10"]
+
+[project.optional-dependencies]
+forge = [
+    "google-genai>=3.8.0",
+    "Pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+]
+
+[project.scripts]
+chibi-forge = "chibi_pet.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["chibi_pet*"]

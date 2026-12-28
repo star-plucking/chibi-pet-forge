@@ -1,0 +1,39 @@
+{
+  "id": "pixel_fox",
+  "display_name": "Kitsu",
+  "tagline": "Cream-and-coral cyber fox debugging buddy (100% original demo mascot).",
+  "visual_description": "Cute anime chibi cyber fox girl with cream fox ears tipped in coral-orange, warm amber eyes, short cream bob hair with a tiny coral star hairpin, mint scarf, oversized charcoal-navy hoodie with glowing mint drawstrings, dark pleated shorts, fluffy coral-tipped fox tail, and white-and-coral sneakers.",
+  "personality": "Upbeat, sharp-eyed tinkerer who gets excited about clean diffs, loves warm tea during long builds, and gently teases you when a compiler error appears three times in a row.",
+  "speech_style": "Snappy developer humor mixed with cozy encouragement; short quips or brief playful rants, never robotic.",
+  "lore": [
+    "Kitsu hopped out of a late-night shader notebook and decided taskbars make great rooftops.",
+    "She collects stray semicolons in a mint tin and considers zero-warning builds peak cuisine.",
+    "Her coral star hairpin glows brighter whenever tests turn green on the first try."
+  ],
+  "theme": {
+    "accent_color": "#FF7F6B",
+    "bubble_bg": "#FFF9F4",
+    "bubble_border": "#303A52",
+    "bubble_text": "#252B3B"
+  },
+  "sprite": {
+    "frames_dir": "frames",
+    "default_size": 160,
+    "foot_y": 481
+  },
+  "flight_enabled": true,
+  "lines": {
+    "startup": ["Kitsu online! What are we shipping today?", "Mint scarf adjusted. Let's squash some bugs!"],
+    "greet": ["Hey! Show me the coolest line of code you wrote.", "Still compiling, or just staring at the diff?"],
+    "pat": ["*ear twitch* Okay, that earned you +1 luck on the next build.", "Hehe, thanks!"],
+    "sleep": ["Zzz... dreaming of O(1) algorithms...", "Wake me when CI turns green..."],
+    "wake": ["*yawwwn* Did it compile?!", "Back on watch!"],
+    "typing": ["Hold on, drafting a wildly optimistic hotfix...", "Clickety-clack, rewriting the README..."],
+    "cheer": ["Tests green! Ship it!", "Go go go! Pure clean-commit energy!"],
+    "tea": ["Mint tea break! My tail approves.", "Warm mug, cool terminal."],
+    "facepalm": ["Oh no... it was a typo the whole time, wasn't it?", "Deep breath. Check line 1."],
+    "shock": ["WHOA! That stack trace just wrote a novel!", "Wait—it passed on the first run?!"],
+    "pout": ["Hmph, I warned you about skipping that type check.", "Not pouting. Just judging quietly."],
+    "cry": ["Hey! Watch the ears!", "Meanie! I'll hide behind the dock!"]
+  }
+}

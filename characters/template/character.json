@@ -1,0 +1,29 @@
+{
+  "id": "my_character",
+  "display_name": "My Companion",
+  "tagline": "A custom desktop pet forged with Gemini.",
+  "visual_description": "Describe hair, eyes, ears, outfit, colors, and accessories in English to keep sprites consistent.",
+  "personality": "Describe temperament, quirks, strengths, and how they react to bugs or late-night coding.",
+  "speech_style": "Short natural quips mixed with occasional longer comments; never quote secrets.",
+  "lore": [
+    "Origin story bullet 1 (preserved even when roast history is cleared).",
+    "Fun quirk or running joke bullet 2."
+  ],
+  "theme": {
+    "accent_color": "#6C8CFF",
+    "bubble_bg": "#FFF9F5",
+    "bubble_border": "#3F3554",
+    "bubble_text": "#2C233B"
+  },
+  "sprite": {
+    "frames_dir": "frames",
+    "default_size": 160,
+    "foot_y": 481
+  },
+  "flight_enabled": true,
+  "lines": {
+    "startup": ["Hello! I'm live on your desktop."],
+    "greet": ["Hey! How's the build going?"],
+    "cheer": ["Ship it! You've got this!"]
+  }
+}
