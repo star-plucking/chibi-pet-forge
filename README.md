@@ -119,6 +119,8 @@ Shion and Tenshi discover each other over local UDP at `127.0.0.1`. Set up [scre
 | <kbd>M</kbd> then <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> | Fly manually. Press <kbd>M</kbd> again to stop. |
 | Right-click → **Poses** | Try typing, watching, facepalming and more |
 
+**Adaptive refresh** redraws only changed areas while the pet is idle. Walking, dragging and manual flight target 60 FPS. Poses that reuse the same artwork share a cache of up to 12 scaled sprites per pet.
+
 ## Make a pet
 
 <p align="center"><img src="assets/hero_banner.png" width="84%" alt="Illustration of a character sketch becoming waving, typing and tea-drinking sprites"></p>

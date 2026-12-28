@@ -119,6 +119,8 @@ python -m chibi_pet run examples/tenshi
 | <kbd>M</kbd> 再按 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> | 手动飞行，再按一次 <kbd>M</kbd> 退出 |
 | 右键 → **Poses** | 点播打字、托腮、捂脸等动作 |
 
+**自适应刷新**　待机时，桌宠只重画有变化的区域。行走、拖拽和手动飞行时会恢复约 60 FPS。多个动作可以共用同一张立绘，每只桌宠最多缓存 12 张经过缩放的图片。
+
 ## 制作角色
 
 <p align="center"><img src="assets/hero_banner.png" width="84%" alt="从一张角色草图生成挥手、打字和喝茶等桌宠动作的示意图"></p>

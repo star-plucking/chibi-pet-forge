@@ -13,6 +13,7 @@ from typing import Any, Callable, Dict, List, Optional
 CONFIG_ROOT = Path.home() / ".config" / "chibi_pet_forge"
 PEERS_DIR = CONFIG_ROOT / "peers"
 HEARTBEAT_INTERVAL = 0.30
+REGISTRY_WRITE_INTERVAL = 1.4
 PEER_TTL_SECONDS = 3.5
 
 
@@ -213,16 +214,11 @@ class PetLink:
             self._send_raw(peer.port, msg)
         return len(targets)
 
-    def poll(self, my_snapshot: PeerSnapshot, force_beacon: bool = False) -> None:
+    def poll(self, make_snapshot: Callable[[], PeerSnapshot], force_beacon: bool = False) -> None:
+        """Drain events on every poll, but only build a snapshot when publishing it."""
         if self._closed:
             return
         now = time.time()
-        my_snapshot.pet_id = self.pet_id
-        my_snapshot.display_name = self.display_name
-        my_snapshot.pid = self.pid
-        my_snapshot.port = self.port
-        my_snapshot.ts = now
-
         for _ in range(64):
             try:
                 raw, _ = self.sock.recvfrom(65535)
@@ -254,10 +250,21 @@ class PetLink:
                         print(f"[PetLink:{self.pet_id}] event error: {exc}")
 
         self._scan_registry(now)
-        if force_beacon or (now - self._last_write >= 0.85):
+        write_due = force_beacon or now - self._last_write >= REGISTRY_WRITE_INTERVAL
+        beacon_due = force_beacon or now - self._last_beacon >= HEARTBEAT_INTERVAL
+        if not write_due and not beacon_due:
+            return
+        my_snapshot = make_snapshot()
+        my_snapshot.pet_id = self.pet_id
+        my_snapshot.display_name = self.display_name
+        my_snapshot.pid = self.pid
+        my_snapshot.port = self.port
+        my_snapshot.ts = now
+
+        if write_due:
             self._last_write = now
             self._write_peer_file(my_snapshot)
-        if force_beacon or (now - self._last_beacon >= HEARTBEAT_INTERVAL):
+        if beacon_due:
             self._last_beacon = now
             packet = {"type": "beacon", "from": self.pet_id, "snapshot": my_snapshot.to_dict(), "ts": now}
             for peer in list(self.peers.values()):

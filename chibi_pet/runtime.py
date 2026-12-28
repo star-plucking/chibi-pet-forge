@@ -1,4 +1,4 @@
-"""Generic 60 FPS PyQt5 desktop pet runtime driven purely by character.json."""
+"""Adaptive PyQt5 desktop pet runtime driven purely by character.json."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import random
 import sys
 import time
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -16,8 +17,8 @@ if os.environ.get("XDG_SESSION_TYPE", "").lower() == "wayland" and "QT_QPA_PLATF
     os.environ["QT_QPA_PLATFORM"] = "xcb"
 
 import PyQt5
-from PyQt5.QtCore import QLockFile, QPoint, QPointF, QRectF, Qt, QTimer, pyqtSignal
-from PyQt5.QtGui import QColor, QFont, QFontMetricsF, QIcon, QPainter, QPen, QPixmap, QPolygonF, QRadialGradient
+from PyQt5.QtCore import QLockFile, QPoint, QPointF, QRect, QRectF, Qt, QTimer, pyqtSignal
+from PyQt5.QtGui import QColor, QFont, QFontMetricsF, QIcon, QImage, QPainter, QPen, QPixmap, QPolygonF, QRadialGradient
 from PyQt5.QtWidgets import QAction, QApplication, QMenu, QMessageBox, QSystemTrayIcon, QWidget
 
 from .pet_link import CONFIG_ROOT, PeerSnapshot, PetLink
@@ -25,6 +26,36 @@ from .roaster import ROASTER_CONFIG_PATH, RoastResult, ScreenRoaster
 from .schema import FRAME_FALLBACKS, STANDARD_POSES, CharacterManifest, load_character
 
 WASD_KEYS = {Qt.Key_A: "a", Qt.Key_D: "d", Qt.Key_W: "w", Qt.Key_S: "s"}
+ACTIVE_MS = 16
+IDLE_MS = 40
+IDLE_PAINT_SECONDS = 0.07  # At 40 ms per tick, draw gentle motion every other tick.
+
+
+def _scaled_sprite(source: QPixmap, size: int, mirrored: bool) -> tuple[QPixmap, QPoint]:
+    """Trim after scaling and mirroring so the offset preserves the original foot anchor."""
+    pixmap = source.scaled(size, size, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+    if mirrored:
+        pixmap = QPixmap.fromImage(pixmap.toImage().mirrored(True, False))
+
+    alpha = pixmap.toImage().convertToFormat(QImage.Format_Alpha8)
+    data = alpha.constBits().asstring(alpha.sizeInBytes())
+    width, stride = alpha.width(), alpha.bytesPerLine()
+    left, top, right, bottom = width, alpha.height(), 0, 0
+    for y in range(alpha.height()):
+        row = data[y * stride:y * stride + width]
+        end = len(row.rstrip(b"\0"))
+        if end:
+            left = min(left, width - len(row.lstrip(b"\0")))
+            right = max(right, end)
+            top = min(top, y)
+            bottom = y + 1
+
+    if not right:
+        return pixmap, QPoint()
+    bounds = QRect(left, top, right - left, bottom - top)
+    # Leave a transparent border for smooth filtering during rotation.
+    bounds = bounds.adjusted(-2, -2, 2, 2).intersected(pixmap.rect())
+    return pixmap.copy(bounds), bounds.topLeft()
 
 
 @dataclass
@@ -83,7 +114,7 @@ class ChibiPetWindow(QWidget):
         self.next_auto_time = random.uniform(7.0, 14.0)
         self.click_times: List[float] = []
         self.dragging = False
-        self.drag_offset = QPointF()
+        self.drag_offset = QPoint()
         self.drag_prev = (0.0, 0.0)
         self.drag_vx = 0.0
         self.drag_vy = 0.0
@@ -97,13 +128,15 @@ class ChibiPetWindow(QWidget):
         self.active_screen_idx = 0
 
         self.raw_pixmaps: Dict[str, QPixmap] = {}
-        self.cache_left: Dict[str, QPixmap] = {}
-        self.cache_right: Dict[str, QPixmap] = {}
+        # Several pose names can resolve to one source image in a small pack.
+        self._sprite = lru_cache(maxsize=12)(_scaled_sprite)
+        self._last_pose = None
+        self._last_bob = 0.0
+        self._next_idle_paint = 0.0
         self.loaded_custom: set[str] = set()
 
         self._update_metrics()
         self._load_sprites()
-        self._rebuild_cache()
 
         if sys.platform == "darwin":
             self.setAttribute(Qt.WA_MacAlwaysShowToolWindow, True)
@@ -132,7 +165,7 @@ class ChibiPetWindow(QWidget):
 
         self._last_t = time.perf_counter()
         self.timer = QTimer(self)
-        self.timer.setInterval(16)
+        self.timer.setInterval(ACTIVE_MS)
         self.timer.timeout.connect(self._tick)
         if not headless:
             self.timer.start()
@@ -199,15 +232,6 @@ class ChibiPetWindow(QWidget):
                     break
             self.raw_pixmaps[pose] = picked
 
-    def _rebuild_cache(self) -> None:
-        s = self.sprite_size
-        self.cache_left.clear()
-        self.cache_right.clear()
-        for name, pm in self.raw_pixmaps.items():
-            sc = pm.scaled(s, s, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            self.cache_left[name] = sc
-            self.cache_right[name] = QPixmap.fromImage(sc.toImage().mirrored(True, False))
-
     def _apply_window_flags(self) -> None:
         flags = Qt.FramelessWindowHint | Qt.Tool
         if self.on_top:
@@ -234,7 +258,7 @@ class ChibiPetWindow(QWidget):
         self.active_screen_idx = max(0, min(len(screens) - 1, idx)) if screens else 0
         av = self._screen_avail()
         self.pos_x = av.left() + av.width() - self.win_w - 24
-        self.pos_y = self._floor_pos_y()
+        self.pos_y = av.bottom() - self.win_h
         self.move(int(round(self.pos_x)), int(round(self.pos_y)))
 
     def _first_peer(self) -> Optional[PeerSnapshot]:
@@ -386,7 +410,8 @@ class ChibiPetWindow(QWidget):
 
     def _tick(self) -> None:
         now = time.perf_counter()
-        dt = max(0.001, min(0.05, now - self._last_t))
+        elapsed = now - self._last_t
+        dt = max(0.001, min(0.05, elapsed))
         self._last_t = now
         self.global_time += dt
         self.state_time += dt
@@ -396,15 +421,15 @@ class ChibiPetWindow(QWidget):
         if self.raincloud_life > 0:
             self.raincloud_life = max(0.0, self.raincloud_life - dt)
         if self.pomo_mode:
-            self.pomo_remaining -= dt
+            self.pomo_remaining -= elapsed
             if self.pomo_remaining <= 0:
                 self.pomo_mode = None
                 self.set_pose("cheer", 4.0, self._line("cheer"))
 
         if self.roaster:
-            self.roaster.tick(dt, allow_auto=(not self.dragging and self.state != "sleep"), screen_idx=self.active_screen_idx)
+            self.roaster.tick(elapsed, allow_auto=(not self.dragging and self.state != "sleep"), screen_idx=self.active_screen_idx)
         if self.link:
-            self.link.poll(self._make_snapshot())
+            self.link.poll(self._make_snapshot)
 
         self.blink_timer -= dt
         if self.blink_timer <= 0:
@@ -412,7 +437,7 @@ class ChibiPetWindow(QWidget):
             self.blink_timer = 0.14 if self.is_blinking else random.uniform(2.6, 5.2)
 
         av = self._screen_avail()
-        floor_y = self._floor_pos_y()
+        floor_y = av.bottom() - self.win_h
         bob = math.sin(self.global_time * 2.4) * 1.4
         ang = 0.0
 
@@ -466,10 +491,53 @@ class ChibiPetWindow(QWidget):
 
         self.bob_y += (bob - self.bob_y) * min(1.0, dt * 14.0)
         self.angle_deg += (ang - self.angle_deg) * min(1.0, dt * 12.0)
-        self.move(int(round(self.pos_x)), int(round(self.pos_y)))
+        x, y = round(self.pos_x), round(self.pos_y)
+        if self.x() != x or self.y() != y:
+            self.move(x, y)
 
-        self.particles = [p for p in self.particles if self._step_particle(p, dt)]
-        self.update()
+        if self.particles:
+            self.particles = [p for p in self.particles if self._step_particle(p, dt)]
+        self._schedule_paint(now)
+
+    def _schedule_paint(self, now: float) -> None:
+        fading = self.bubble_life > 0 and (
+            self.bubble_life < 0.4 or self.bubble_max - self.bubble_life < 0.18
+        )
+        active = (
+            self.dragging
+            or self.wasd_keys
+            or self.particles
+            or fading
+            or self.state in ("walk", "fall", "happy", "cry", "drag")
+            or abs(self.angle_deg) > 0.05
+        )
+        interval = ACTIVE_MS if active else IDLE_MS
+        if self.timer.interval() != interval:
+            self.timer.setInterval(interval)
+
+        if active:
+            self._last_pose = None
+            self.update()
+            return
+
+        # A new pose, blink or line must be visible immediately, including the
+        # first frame after particles disappear or a speech bubble fades out.
+        pose = (
+            self.raw_pixmaps[self._current_frame()],
+            self.facing_right,
+            self.bubble_text if self.bubble_life else "",
+        )
+        if pose != self._last_pose:
+            self._last_pose = pose
+            self.update()
+        else:
+            if now < self._next_idle_paint or abs(self.bob_y - self._last_bob) < 0.1:
+                return
+            # Only the sprite and its shadow move during quiet breathing.
+            top = self.pad_top - 8
+            self.update(0, top, self.win_w, self.win_h - top)
+        self._last_bob = self.bob_y
+        self._next_idle_paint = now + IDLE_PAINT_SECONDS
 
     def _step_particle(self, p: Particle, dt: float) -> bool:
         p.life += dt
@@ -487,7 +555,7 @@ class ChibiPetWindow(QWidget):
         p.setRenderHint(QPainter.SmoothPixmapTransform, True)
 
         frame = self._current_frame()
-        pm = self.cache_right[frame] if self.facing_right else self.cache_left[frame]
+        pm, offset = self._sprite(self.raw_pixmaps[frame], self.sprite_size, self.facing_right)
 
         # Ground contact shadow
         sh_cx = self.win_w * 0.5
@@ -502,7 +570,8 @@ class ChibiPetWindow(QWidget):
         p.save()
         p.translate(self.win_w * 0.5, self.ground_y + self.bob_y)
         p.rotate(self.angle_deg)
-        p.drawPixmap(QPointF(-self.sprite_size * 0.5, -self.sprite_size * (self.manifest.foot_y / 512.0)), pm)
+        origin = QPointF(-self.sprite_size * 0.5, -self.sprite_size * (self.manifest.foot_y / 512.0))
+        p.drawPixmap(origin + QPointF(offset), pm)
         p.restore()
 
         for pt in self.particles:
@@ -542,9 +611,13 @@ class ChibiPetWindow(QWidget):
     def wheelEvent(self, event) -> None:
         delta = 14 if event.angleDelta().y() > 0 else -14
         old_cx = self.pos_x + self.win_w * 0.5
-        self.sprite_size = max(110, min(360, self.sprite_size + delta))
+        size = max(110, min(360, self.sprite_size + delta))
+        if size == self.sprite_size:
+            return
+        self.sprite_size = size
         self._update_metrics()
-        self._rebuild_cache()
+        self._sprite.cache_clear()
+        self._last_pose = None
         self.resize(self.win_w, self.win_h)
         self.pos_x = old_cx - self.win_w * 0.5
         self.pos_y = self._floor_pos_y()
@@ -565,7 +638,7 @@ class ChibiPetWindow(QWidget):
     def mouseMoveEvent(self, event) -> None:
         if not (event.buttons() & Qt.LeftButton):
             return
-        if not self.dragging and (event.globalPos() - (self.pos() + self.drag_offset.toPoint())).manhattanLength() > 5:
+        if not self.dragging and (event.globalPos() - (self.pos() + self.drag_offset)).manhattanLength() > 5:
             self.dragging = True
             self.state = "drag"
         if self.dragging:

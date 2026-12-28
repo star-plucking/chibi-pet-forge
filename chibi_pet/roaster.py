@@ -148,9 +148,18 @@ def parse_roast_response(raw_text: str, peer_id: str = "") -> RoastResult:
 def prepare_image_and_thumb(raw_bytes: bytes, max_width: int = 1280, jpeg_quality: int = 72) -> Tuple[str, bytes, float]:
     try:
         from PyQt5.QtCore import QBuffer, QByteArray, QIODevice, Qt
-        from PyQt5.QtGui import QImage
+        from PyQt5.QtGui import QImage, QImageReader
 
-        img = QImage.fromData(raw_bytes)
+        buf_in = QBuffer()
+        buf_in.setData(raw_bytes)
+        buf_in.open(QIODevice.ReadOnly)
+        reader = QImageReader(buf_in)
+        size = reader.size()
+        limit = max(320, int(max_width))
+        if size.width() > limit:
+            size.scale(limit, size.height(), Qt.KeepAspectRatio)
+            reader.setScaledSize(size)
+        img = reader.read()
         if img.isNull():
             raise RuntimeError("Failed to decode screenshot.")
         thumb = img.scaled(64, 36, Qt.IgnoreAspectRatio, Qt.SmoothTransformation).convertToFormat(QImage.Format_Grayscale8)
@@ -160,8 +169,6 @@ def prepare_image_and_thumb(raw_bytes: bytes, max_width: int = 1280, jpeg_qualit
         buf = bytes(ptr)
         thumb_bytes = b"".join(buf[y * bpl : y * bpl + 64] for y in range(thumb.height()))
         luma = sum(thumb_bytes) / float(len(thumb_bytes)) if thumb_bytes else 0.0
-        if img.width() > max(320, int(max_width)):
-            img = img.scaledToWidth(max(320, int(max_width)), Qt.SmoothTransformation)
         ba = QByteArray()
         qbuf = QBuffer(ba)
         qbuf.open(QIODevice.WriteOnly)
