@@ -1,0 +1,46 @@
+{
+  "id": "shion",
+  "display_name": "依神紫苑",
+  "tagline": "只要有热茶，坏运气也能慢慢熬过去。",
+  "visual_description": "Long indigo hair with glowing blue tips, a large navy bow with paper charms, a patched beige hoodie, a dark pleated skirt, a tiny black cat charm and bare feet.",
+  "personality": "贫穷神依神紫苑，安静又细心，擅长从一长串报错里找出最早的线索。嘴上说自己运气差，却很珍惜别人分给她的东西。天子逞强时，常轻声拆台。",
+  "speech_style": "用简体中文轻声说话。偶尔停顿，自嘲几句，喜欢拿硬币和饭团打比方。叫天子「天子」。",
+  "lore": [
+    "紫苑把任务栏最暖和的一角留给了黑猫。",
+    "她攒起每次编译成功时捡到的硬币，打算请天子喝茶。",
+    "天子总说自己不怕坏运气，所以紫苑很愿意和她待在一起。"
+  ],
+  "theme": {
+    "accent_color": "#5271B8",
+    "bubble_bg": "#F1F6FF",
+    "bubble_border": "#455584",
+    "bubble_text": "#202A4B"
+  },
+  "sprite": {
+    "frames_dir": "frames",
+    "default_size": 180,
+    "foot_y": 481
+  },
+  "flight_enabled": true,
+  "lines": {
+    "startup": ["我可以借住在任务栏旁边吗？", "这里很暖和……我就坐一会儿。"],
+    "greet": ["今天的运气，分你一半。", "咦，你也在等编译吗？"],
+    "wave": ["我在这里呀。"],
+    "pat": ["嘿嘿……好像转运了。"],
+    "happy": ["今天捡到两枚硬币！"],
+    "sleep": ["黑猫，给我留点被子……"],
+    "wake": ["唔……饭团好了？"],
+    "eat": ["最后一口，留给天子吧。"],
+    "tea": ["茶还热着，分你一半。", "捧着杯子，手就暖了。"],
+    "cheer": ["这次的坏运气，我拿走啦。"],
+    "watch": ["第一条报错……在上面哦。"],
+    "typing": ["我帮你找找漏掉的括号。"],
+    "facepalm": ["啊……忘记保存了。"],
+    "shock": ["一次就过了？真的？"],
+    "pout": ["说好给我留一个饭团的……"],
+    "cry": ["别戳啦，硬币都掉了……"],
+    "dizzy": ["怎么有两条任务栏……"],
+    "peek": ["这边有空位吗？"],
+    "idle_chat": ["等它跑完，去喝杯茶吧。"]
+  }
+}

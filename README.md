@@ -1,168 +1,171 @@
-<p align="center">
-  <img src="assets/hero_banner.png" width="100%" alt="ChibiPet Forge — From 1 character image to a living multi-pet AI desktop companion">
-</p>
+<p align="center"><strong>English</strong>　·　<a href="README.zh-CN.md"><strong>简体中文</strong></a></p>
 
 <h1 align="center">ChibiPet Forge</h1>
 
 <p align="center">
-  <strong>Drop one character image. Forge a living, talking, multi-pet AI desktop companion in minutes.</strong><br>
-  Powered by <strong>Gemini Nano Banana 3</strong> + <strong>Gemini Helium</strong> · Zero-bloat <strong>PyQt5</strong> runtime · Cross-platform screen awareness &amp; memory.
+  <strong>Turn one character image into a desktop companion.</strong><br>
+  Share tea with Shion, let Tenshi cheer you on, or make your own pet with Gemini.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/PyQt5-60_FPS-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="PyQt5 60 FPS">
-  <img src="https://img.shields.io/badge/Gemini-Nano_Banana_3-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini Nano Banana 3">
-  <img src="https://img.shields.io/badge/OS-Windows_%7C_macOS_%7C_Linux-FF7F6B?style=for-the-badge" alt="Cross-platform">
-  <img src="https://img.shields.io/badge/License-MIT-F5C542?style=for-the-badge" alt="MIT License">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-4774B7?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="PyQt5" src="https://img.shields.io/badge/Qt-PyQt5-24897E?style=flat-square&amp;logo=qt&amp;logoColor=white">
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-495779?style=flat-square">
+  <a href="LICENSE"><img alt="MIT code license" src="https://img.shields.io/badge/Code-MIT-C65B64?style=flat-square"></a>
 </p>
 
 <p align="center">
-  <a href="#-quick-start"><strong>Quick Start</strong></a> ·
-  <a href="#-forge-your-own-character-with-gemini"><strong>Forge with Gemini</strong></a> ·
-  <a href="#-multi-pet-banter--screen-roaster"><strong>Multi-Pet AI</strong></a> ·
-  <a href="#-architecture"><strong>Architecture</strong></a> ·
-  <a href="#-privacy-by-design"><strong>Privacy</strong></a> ·
-  <a href="README.zh-CN.md"><strong>简体中文</strong></a>
+  <a href="#quick-start">Quick start</a>　·　<a href="#two-pets">Two pets</a>　·　<a href="#make-a-pet">Make a pet</a>　·　<a href="#screen-commentary">Screen commentary</a>
 </p>
 
----
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <a href="examples/shion/"><img src="examples/shion/frames/tea.png" width="200" alt="Shion holding a cup of tea"></a><br>
+      <strong>Shion Yorigami</strong><br>
+      <sub>“Tea’s still warm. Want half?”</sub><br><br>
+      <a href="examples/shion/character.json">Chinese dialogue</a> · 23 sprites
+    </td>
+    <td align="center" width="34%">
+      <a href="examples/pixel_fox/"><img src="examples/pixel_fox/frames/wave.png" width="200" alt="Kitsu the fox waving hello"></a><br>
+      <strong>Kitsu</strong><br>
+      <sub>“Tests green! Ship it!”</sub><br><br>
+      <a href="examples/pixel_fox/character.json">English dialogue</a> · 4 sprites
+    </td>
+    <td align="center" width="33%">
+      <a href="examples/tenshi/"><img src="examples/tenshi/frames/cheer.png" width="200" alt="Tenshi cheering with both fists raised"></a><br>
+      <strong>Tenshi Hinanawi</strong><br>
+      <sub>“Go for it. I’ve got your back!”</sub><br><br>
+      <a href="examples/tenshi/character.json">Chinese dialogue</a> · 24 sprites
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="assets/demo_strip.png" width="100%" alt="One reference image forged into normalized 512x512 RGBA desktop-pet poses">
-</p>
+## Quick start
 
-<p align="center">
-  <sub>▲ Bundled 100% original demo mascot <strong>Kitsu</strong> (<code>examples/pixel_fox</code>) — generated, cleaned, edge-defringed, and grounded on <code>y=481</code>.</sub>
-</p>
-
----
-
-## Why ChibiPet Forge?
-
-Most desktop pets are locked to one hardcoded character, require manual sprite sheets, or rely on brittle platform-specific hacks. **ChibiPet Forge** splits the **engine** from the **character pack** so anyone can bring *any* original character, mascot, or OC to life in one command:
-
-| Capability | What you get |
-| --- | --- |
-| **One-image Gemini Forge** | Upload 1 reference image → `gemini-helium` drafts `character.json` (persona, speech style, lore, lines) and `gemini-nano-banana-3` generates consistent RGBA sprites + a dark/teal QA contact sheet. |
-| **Zero-bloat 60 FPS Runtime** | Frameless transparent desktop pet with blinking, spring drag/throw physics, headpat/tease-cry reactions, scroll-wheel zoom (`110–360px`), timed naps, and `WASD`/`M` manual flight. |
-| **Manifest-Driven Character Packs** | Every pet is just `character.json` + `frames/*.png`. No Python edits required to add a new character, swap themes, or tune bubble colors. |
-| **Multi-Pet Loopback Bus** | Launch 2+ pets side by side — they auto-discover each other over `127.0.0.1` UDP, sync focus timers, and perform dynamic multi-beat AI banter in character. |
-| **Cross-Platform AI Screen Roaster** | Opt-in screen awareness powered by stdlib `urllib` + Qt `QImage` (zero extra runtime deps): **Wayland PipeWire**, **Windows/X11 `grabWindow(0)`**, and **macOS silent `screencapture`**. |
-| **Lore + Compactable Memory** | Immutable character `lore` (survives history clears!) paired with LLM-compressed screen-session summaries stored safely outside the repo (`0600`). |
-
----
-
-## Architecture
-
-```mermaid
-flowchart LR
-    Ref["1 Character Reference Image"] --> GeminiText["gemini-helium<br/>Persona · Lore · Lines"]
-    Ref --> GeminiImg["gemini-nano-banana-3<br/>Consistent Pose Sprites"]
-    GeminiText --> Pack["characters/&lt;id&gt;/<br/>character.json"]
-    GeminiImg --> Clean["sprites.py<br/>Alpha / Defringe / y=481 QA"]
-    Clean --> Pack
-    Pack --> RuntimeA["ChibiPet Runtime A<br/>60 FPS PyQt5 + WASD/M"]
-    PackB["Second Character Pack"] --> RuntimeB["ChibiPet Runtime B<br/>60 FPS PyQt5"]
-    RuntimeA <-->|"127.0.0.1 UDP Bus"| RuntimeB
-    OS["Wayland PipeWire · Win/X11 Qt · macOS screencapture"] --> Roaster["Screen Roaster + Memory<br/>OpenAI-compatible VLM"]
-    Roaster --> RuntimeA
-    Roaster --> RuntimeB
-```
-
----
-
-## Quick Start
-
-### 1. Run the bundled demo mascot (zero API key needed)
+All three pets run offline with **no API key**. Use Python 3.10 or newer. Clone the project below or [download the ZIP](https://github.com/star-plucking/chibi-pet-forge/archive/refs/heads/main.zip) and open a terminal in the extracted folder.
 
 ```bash
 git clone https://github.com/star-plucking/chibi-pet-forge.git
 cd chibi-pet-forge
+```
 
+**macOS / Linux**
+
+```bash
 python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-python3 -m chibi_pet doctor        # Check PyQt5, screen capture backend, and SDKs
-python3 -m chibi_pet run           # Launches Kitsu (examples/pixel_fox)
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m chibi_pet run
 ```
 
-> **Linux Wayland tip:** `chibi_pet.runtime` automatically switches Qt to `xcb` (XWayland) so transparent always-on-top dragging and global positioning work smoothly on GNOME Wayland.
+<details>
+<summary><strong>Windows · PowerShell commands</strong></summary>
 
----
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m chibi_pet run
+```
 
-## Forge Your Own Character with Gemini
+</details>
 
-Install the optional forge dependencies (`google-genai >= 3.8.0`, `Pillow`, `numpy`, `scipy`):
+Kitsu appears in the bottom-right corner. Click to say hello, press <kbd>P</kbd> for a headpat, or press <kbd>Esc</kbd> to quit. To try a different pet, run either command below.
 
 ```bash
-pip install -r requirements-forge.txt
-export GEMINI_API_KEY="your-gemini-api-key"
+python -m chibi_pet run examples/shion
+python -m chibi_pet run examples/tenshi
 ```
 
-Preview prompts and pose plans first with `--dry-run` (free, no API key required):
+## Two pets
+
+Launch one pet per terminal with the virtual environment active, or start both from one terminal as shown below. Both appear in the same corner, so drag the top pet aside to see the other.
+
+**macOS / Linux**
 
 ```bash
-python3 -m chibi_pet forge path/to/your_oc.png --id nova --name "Nova" --preset mini --dry-run
+python -m chibi_pet run examples/shion &
+python -m chibi_pet run examples/tenshi
 ```
 
-Then forge the real character pack:
+**Windows PowerShell**
+
+```powershell
+Start-Process .\.venv\Scripts\python.exe -ArgumentList "-m chibi_pet run examples/shion"
+python -m chibi_pet run examples/tenshi
+```
+
+Shion and Tenshi discover each other over local UDP at `127.0.0.1`. Set up [screen commentary](#screen-commentary) to let them trade remarks about what’s on your screen.
+
+| Control | Action |
+| --- | --- |
+| Click / four quick clicks | Wave or wake up / cry |
+| Drag and release / scroll | Toss the pet / resize from 110 to 360 px |
+| <kbd>Space</kbd> / <kbd>T</kbd> / <kbd>G</kbd> | Wave / tea break / cheer |
+| <kbd>P</kbd> / <kbd>S</kbd> | Headpat / sleep |
+| <kbd>M</kbd> then <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> | Fly manually. Press <kbd>M</kbd> again to stop. |
+| Right-click → **Poses** | Try typing, watching, facepalming and more |
+
+## Make a pet
+
+<p align="center"><img src="assets/hero_banner.png" width="84%" alt="Illustration of a character sketch becoming waving, typing and tea-drinking sprites"></p>
+
+**By hand** — Copy the [manifest template](characters/template/character.json) to `characters/nova/character.json`. Set `id` to `nova`, then edit the name and dialogue. Add a transparent `frames/idle_1.png` next to the manifest and run `python -m chibi_pet run characters/nova`. For consistent sizing, use a 512 × 512 canvas with the feet at `y=481`.
+
+**With Gemini** — Preview the pose list and sample prompts with a bundled image. A dry run makes no API calls and writes no files.
 
 ```bash
-# Quick 4-pose starter (idle_1, wave, happy_1, typing)
-python3 -m chibi_pet forge path/to/your_oc.png --id nova --name "Nova" --preset mini
-
-# Standard 17-pose companion
-python3 -m chibi_pet forge path/to/your_oc.png --id nova --name "Nova" --preset standard
-
-# Full 24-pose pack (or pick exact poses with --poses idle_1,wave,typing,shock,pout)
-python3 -m chibi_pet forge path/to/your_oc.png --id nova --name "Nova" --preset full
-
-# Optional: use fast gemini-nano-banana-2.1 (solid white bg + automatic floodfill cutout & defringe)
-python3 -m chibi_pet forge path/to/your_oc.png --id nova --image-model gemini-nano-banana-2.1 --preset standard
+python -m chibi_pet forge examples/pixel_fox/frames/wave.png --id nova --lang en --preset mini --dry-run
 ```
 
-Launch your brand-new companion:
+Save your own reference image as `nova.png`, install the generation dependencies and set your key. In PowerShell, replace the `export` line with `$env:GEMINI_API_KEY="your-key"`.
 
 ```bash
-python3 -m chibi_pet list
-python3 -m chibi_pet run characters/nova
+python -m pip install -r requirements-forge.txt
+export GEMINI_API_KEY="your-key"
+python -m chibi_pet forge nova.png --id nova --name "Nova" --lang en --preset standard
+python -m chibi_pet list
+python -m chibi_pet run characters/nova
 ```
 
-### Pose Presets
+| Preset | Sprites | What you get |
+| --- | ---: | --- |
+| `mini` | 4 | Idle, wave, happy and typing |
+| `standard` | 17 | Adds blinking, walking, dragging, sleeping, tea, cheering and more |
+| `full` | 24 | Adds second frames, dizziness, peeking and pouting |
 
-| Preset | Count | Included poses |
-| --- | :---: | --- |
-| `mini` | **4** | `idle_1`, `wave`, `happy_1`, `typing` |
-| `standard` | **17** | `idle_1/2`, `wave`, `happy_1/2`, `walk_1/2`, `drag_1`, `sleep_1`, `cry_1`, `eat`, `tea`, `cheer`, `watch_1`, `typing`, `facepalm`, `shock` |
-| `full` | **24** | All standard poses + `drag_2`, `sleep_2`, `cry_2`, `watch_2`, `dizzy`, `peek_edge`, `pout` |
+<details>
+<summary><strong>Custom poses, model choices and sprite previews</strong></summary>
 
-> Missing poses automatically fall back to the closest available sprite via `FRAME_FALLBACKS`, so even a 4-pose `mini` pack feels immediately alive.
+Specify `--poses idle_1,wave,typing,shock` to override the preset. The [pose catalog](chibi_pet/schema.py) maps missing poses to available artwork. For example, Shion uses her facepalm sprite for the pout action.
 
----
+The generator sends the reference image to Gemini. It defaults to `gemini-helium` for the character profile and dialogue and `gemini-nano-banana-3` for sprites. Change them with `--text-model` and `--image-model`. Use `--image-model gemini-nano-banana-2.1` for the white-background cutout workflow.
 
-## Multi-Pet Banter & Screen Roaster
+Open `characters/nova/qa_sheet.png` to inspect edges and foot alignment against contrasting backgrounds.
 
-Launch any two (or more!) character packs in separate terminals — they discover each other automatically over localhost UDP and perform dynamic multi-beat banter with each character's own personality and lore:
+![Kitsu sprite alignment and transparency checks](assets/demo_strip.png)
 
-```bash
-python3 -m chibi_pet run examples/pixel_fox &
-python3 -m chibi_pet run characters/nova &
-```
+</details>
 
-### Enabling AI Screen Awareness (Default OFF)
+## Screen commentary
 
-Right-click any pet → **AI Screen Roast**. On first launch, a neutral config file is created outside the repo at `~/.config/chibi_pet_forge/roaster_config.json` (mode `0600`):
+**Automatic capture is off by default.** When you request commentary or enable the timer, the pet sends a compressed screenshot, character details and any enabled memory context to your chosen OpenAI-compatible vision endpoint.
+
+1. After the first launch, open `~/.config/chibi_pet_forge/roaster_config.json`. Set `base_url` and `model`.
+2. Set `CHIBI_ROASTER_API_KEY` in the terminal you use to launch the pets, then start them.
+3. Right-click a pet and choose **AI Screen Roast → Roast screen now** for a single response. Enable **Auto-roast timer** for periodic commentary.
+
+<details>
+<summary><strong>Example configuration, platform setup and memory</strong></summary>
 
 ```json
 {
   "enabled": false,
   "interval_seconds": 300,
   "diff_threshold": 0.025,
-  "base_url": "https://your-openai-compatible-endpoint/v1",
+  "base_url": "https://your-endpoint.example/v1",
   "model": "your-vision-model",
-  "api_key": "",
   "api_key_env": "CHIBI_ROASTER_API_KEY",
   "max_tokens": 1024,
   "memory_enabled": true,
@@ -170,70 +173,43 @@ Right-click any pet → **AI Screen Roast**. On first launch, a neutral config f
 }
 ```
 
-### Cross-Platform Capture Matrix
-
-| Platform | Backend | Extra setup |
-| --- | --- | --- |
-| **Windows 10/11** | Qt `QScreen.grabWindow(0)` | None — works out of the box |
-| **macOS** | `/usr/sbin/screencapture -x -t jpg` (silent) | Allow *Screen Recording* in System Settings once |
-| **Linux (X11)** | Qt `QScreen.grabWindow(0)` | None — works out of the box |
-| **Linux (Wayland)** | `xdg-desktop-portal` ScreenCast + `pipewiresrc` | Grant once; `restore_token` remembers across restarts |
-
----
-
-## Controls
-
-| Action | Effect |
+| Platform | Screen capture |
 | --- | --- |
-| **Left click** | Friendly wave / wake from sleep |
-| **Rapid click (×4)** | Tease-cry with raincloud |
-| **Double click** | Toggle nap mode |
-| **Drag & release** | Spring-physics throw & bounce |
-| **Scroll wheel** | Smooth resize (`110–360px`) |
-| **Press `M` + `WASD`** | Manual flight mode (press `M` again to exit) |
-| **Shortcuts** | `Space` wave · `T` tea · `G` cheer · `P` happy · `S` sleep · `Esc` quit |
-| **Right click** | AI Screen Roast, Memory viewer/compaction, Pose picker, toggles |
+| Windows / Linux X11 | Qt `QScreen.grabWindow(0)` |
+| macOS | Native `screencapture`. Allow Screen Recording on first use. |
+| Linux Wayland | Desktop portal and PipeWire. Requires PyGObject, GStreamer and `pipewiresrc`. |
 
----
+The timer skips nearly unchanged screens. Each pet saves memories in `~/.config/chibi_pet_forge/memory_<id>.json`. Use the context menu to view, summarize or clear history. Clearing history preserves character lore. Leave `memory_model` empty to summarize with the same model.
 
-## Privacy by Design
+</details>
 
-- **Offline by default:** Screen roasting is `enabled: false` until you explicitly configure an endpoint and turn it on.
-- **No secrets in git:** API keys, `restore_token`, and memory files live strictly under `~/.config/chibi_pet_forge/` (`chmod 0600` on POSIX).
-- **Loopback-only IPC:** Multi-pet discovery and banter stay strictly on `127.0.0.1` UDP.
-- **Frame-diff skip & prompt guardrails:** Unchanged screens skip API calls; system prompts forbid repeating passwords, keys, tokens, emails, URLs, or private chat text.
-- **Clean character packs:** Each character's `lore` survives **Clear roast history**, so clearing logs never erases personality.
+## Development and licensing
 
----
+[CLI](chibi_pet/__main__.py) · [Character format](chibi_pet/schema.py) · [Generator](chibi_pet/forge.py) · [Sprite processing](chibi_pet/sprites.py) · [Desktop window](chibi_pet/runtime.py) · [Pet communication](chibi_pet/pet_link.py) · [Screen capture](chibi_pet/roaster.py) · [Memory](chibi_pet/memory.py)
 
-## Project Layout
+<details>
+<summary><strong>How the pieces fit together</strong></summary>
 
-```text
-chibi-pet-forge/
-├── assets/                   # README banner & transformation showcase
-├── chibi_pet/
-│   ├── __main__.py           # CLI: run / forge / list / doctor
-│   ├── schema.py             # character.json loader, pose catalog & fallbacks
-│   ├── forge.py              # Gemini Helium persona + Nano Banana 3 sprite forge
-│   ├── sprites.py            # Alpha/white-bg cleanup, defringe, y=481 align, QA sheet
-│   ├── runtime.py            # 60 FPS PyQt5 desktop pet engine
-│   ├── pet_link.py           # Cross-platform 127.0.0.1 UDP multi-pet bus
-│   ├── roaster.py            # Cross-platform capture + OpenAI-compatible VLM client
-│   ├── memory.py             # 0600 JSON memory store + LLM summary compaction
-│   └── doctor.py             # Environment readiness checker
-├── characters/template/      # Blank starter character.json
-├── examples/pixel_fox/       # 100% original runnable demo mascot (Kitsu)
-└── tests/                    # Fast unit tests
+```mermaid
+flowchart LR
+    A[Reference image] --> B[Gemini]
+    B --> C[Character profile]
+    B --> D[Sprite cleanup]
+    C --> E[Character pack]
+    D --> E
+    E --> F[PyQt5 window]
+    F <-->|Local UDP| G[Second pet]
+    F -->|Optional screenshot| H[Vision model]
+    I[Character memory] --> H
+    H -->|Dialogue and poses| F
 ```
 
-Run the test suite:
+</details>
 
 ```bash
-python3 -m unittest discover -s tests -v
+python -m chibi_pet doctor
+python -m pip install -r requirements-forge.txt
+python -m unittest discover -s tests -v
 ```
 
----
-
-## License
-
-Code and the original **Kitsu** demo mascot are released under the [MIT License](LICENSE). Always ensure you have rights to any reference image you feed into `chibi-forge`.
+The framework and original Kitsu mascot use the [MIT license](LICENSE). The Shion and Tenshi fan artwork is for personal study and non-commercial personal use only. See [sprite credits and terms](examples/NOTICE.md).

@@ -23,6 +23,21 @@ class ChibiPetForgeTests(unittest.TestCase):
         self.assertEqual(c.display_name, "Kitsu")
         self.assertGreaterEqual(len(c.lore), 3)
 
+    def test_shion_and_tenshi_packs(self) -> None:
+        examples = Path(__file__).resolve().parent.parent / "examples"
+        for name in ("shion", "tenshi"):
+            with self.subTest(character=name):
+                pet = schema.load_character(examples / name)
+                self.assertEqual(pet.id, name)
+                poses = set(schema.POSE_PRESETS["full"])
+                if name == "shion":
+                    poses.remove("pout")
+                for pose in poses:
+                    with Image.open(pet.frames_path / f"{pose}.png") as frame:
+                        self.assertEqual(frame.size, (512, 512))
+                        self.assertEqual(frame.mode, "RGBA")
+                        self.assertIsNotNone(frame.getbbox())
+
     def test_memory_preserves_lore_on_clear(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "mem.json"

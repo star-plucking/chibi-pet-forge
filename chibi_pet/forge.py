@@ -19,7 +19,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from .schema import DEFAULT_LINES, POSE_PRESETS, STANDARD_POSES, CharacterManifest, slugify_id
-from .sprites import build_qa_sheet, process_sprite_file
 
 DEFAULT_IMAGE_MODEL = "gemini-nano-banana-3"
 DEFAULT_TEXT_MODEL = "gemini-helium"
@@ -235,6 +234,7 @@ def forge_character(
         )
 
     from google import genai
+    from .sprites import build_qa_sheet, process_sprite_file
 
     client = genai.Client(http_options={"api_version": "v1beta", "timeout": 300_000})
 

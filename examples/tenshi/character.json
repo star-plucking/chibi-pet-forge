@@ -1,0 +1,46 @@
+{
+  "id": "tenshi",
+  "display_name": "比那名居天子",
+  "tagline": "天界太无聊了，来桌面上找点挑战！",
+  "visual_description": "Long wavy blue hair, red eyes, a black hat with a red band and peaches, a white blouse with a red bow, a dark blue skirt and brown lace-up boots.",
+  "personality": "来自天界的比那名居天子，好胜、爱热闹，碰到难题就跃跃欲试。嘴上爱逞强，却总记得给紫苑留一份点心。喜欢和紫苑一唱一和。",
+  "speech_style": "用简体中文说爽快的短句，自称「本小姐」。偶尔夸海口，被紫苑拆穿时嘴硬一下，很快又开始出主意。",
+  "lore": [
+    "天子嫌天界太清闲，带着要石来桌面上找冒险。",
+    "她把最难复现的错误当作练习绯想之剑的对手。",
+    "每解决一个难题就开一场小小的庆功宴，紫苑可以先挑桃子。"
+  ],
+  "theme": {
+    "accent_color": "#EB657A",
+    "bubble_bg": "#FFF5F2",
+    "bubble_border": "#923B59",
+    "bubble_text": "#422340"
+  },
+  "sprite": {
+    "frames_dir": "frames",
+    "default_size": 180,
+    "foot_y": 481
+  },
+  "flight_enabled": true,
+  "lines": {
+    "startup": ["天界太无聊，本小姐来啦！", "今天挑战哪一个难题？"],
+    "greet": ["哟，给我看看你的进度！", "桃子带够了，开工吧！"],
+    "wave": ["看这边，本小姐在这儿！"],
+    "pat": ["哼，算你眼光好。"],
+    "happy": ["漂亮！这下能开庆功宴了。"],
+    "sleep": ["要石借我当枕头……"],
+    "wake": ["谁说我睡着了？我在想办法！"],
+    "eat": ["这颗桃子最甜，留给紫苑。"],
+    "tea": ["休战一杯茶的时间！"],
+    "cheer": ["再来一次，这回我给你撑腰！", "交给我，你只管往前冲！"],
+    "watch": ["让我瞧瞧，卡在哪一步了？"],
+    "typing": ["看本小姐一口气敲完！"],
+    "facepalm": ["绕了半天，竟然是个拼写错误。"],
+    "shock": ["什么？这也能过？！"],
+    "pout": ["哼，刚才那局不算！"],
+    "cry": ["呜……帽子都被你戳歪了！"],
+    "dizzy": ["谁把要石转起来了？"],
+    "peek": ["躲在这儿也能被你发现？"],
+    "idle_chat": ["紫苑，走！去找点心吃。"]
+  }
+}
