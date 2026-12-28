@@ -7,6 +7,8 @@ from typing import Iterable, List, Optional, Tuple
 
 from PIL import Image, ImageDraw
 
+from .schema import POSE_PRESETS, STANDARD_POSES, CharacterManifest, load_character
+
 
 def remove_white_bg_floodfill(
     im: Image.Image,
@@ -146,3 +148,30 @@ def build_qa_sheet(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     sheet.convert("RGB").save(out_path, "PNG")
     return out_path
+
+
+def pack_character(folder: Path, preset: str = "mini") -> CharacterManifest:
+    """Normalize local artwork into a new character pack without calling an API."""
+    pet = load_character(folder)
+    root = pet.root_dir
+    if pet.id != root.name or pet.id == "template" or not pet.display_name.strip():
+        raise ValueError("Use a named character and match its id to the folder name.")
+    if pet.frames_dir != "frames":
+        raise ValueError("Set sprite.frames_dir to 'frames' for a local pack.")
+
+    poses = POSE_PRESETS[preset]
+    sources = {name: root / "raw" / f"{name}.png" for name in poses}
+    missing = [path.name for path in sources.values() if not path.is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing in {root / 'raw'}: {', '.join(missing)}")
+
+    items = []
+    for name, source in sources.items():
+        dest = pet.frames_path / source.name
+        process_sprite_file(
+            source, dest, target_height=STANDARD_POSES[name]["height"],
+            foot_y=pet.foot_y, peek_right=name == "peek_edge",
+        )
+        items.append((name, dest))
+    build_qa_sheet(items, root / "qa_sheet.png", foot_y=pet.foot_y)
+    return pet

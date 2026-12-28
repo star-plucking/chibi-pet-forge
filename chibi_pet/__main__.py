@@ -1,4 +1,4 @@
-"""CLI entrypoint: `python3 -m chibi_pet {run,forge,list,doctor}`."""
+"""CLI entrypoint: `python3 -m chibi_pet {run,pack,forge,list,doctor}`."""
 
 from __future__ import annotations
 
@@ -15,12 +15,17 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 def main() -> int:
     ap = argparse.ArgumentParser(
         prog="chibi-forge",
-        description="ChibiPet Forge — turn one character image into a living AI desktop companion.",
+        description="ChibiPet Forge — create and run a desktop companion from character art.",
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_run = sub.add_parser("run", help="Launch a character pack on your desktop.")
     p_run.add_argument("character", nargs="?", default=str(REPO_ROOT / "examples" / "pixel_fox"), help="Path to character directory or character.json")
+
+    p_pack = sub.add_parser("pack", help="Prepare an agent-authored character and local pose images offline.")
+    p_pack.add_argument("character", type=Path, help="Folder containing character.json and raw/<pose>.png.")
+    p_pack.add_argument("--preset", choices=list(POSE_PRESETS), default="mini")
+    p_pack.add_argument("--run", action="store_true", help="Launch the prepared pet.")
 
     p_forge = sub.add_parser("forge", help="Generate a character pack from 1 reference image using Gemini.")
     p_forge.add_argument("reference", help="Path to your character reference image (PNG/JPEG/WebP).")
@@ -71,7 +76,15 @@ def main() -> int:
             dry_run=args.dry_run,
         )
         return 0
-    if args.cmd == "run":
+    if args.cmd == "pack":
+        from .sprites import pack_character
+
+        result = pack_character(args.character, args.preset)
+        print(f"{result.display_name} · {len(POSE_PRESETS[args.preset])} poses · {result.root_dir / 'qa_sheet.png'}", flush=True)
+        if not args.run:
+            return 0
+
+    if args.cmd in ("run", "pack"):
         from .runtime import run_character
 
         return run_character(args.character)

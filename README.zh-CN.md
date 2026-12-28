@@ -3,7 +3,7 @@
 <h1 align="center">ChibiPet Forge</h1>
 
 <p align="center">
-  <strong>一张角色图，变成住在桌面上的小伙伴。</strong><br>
+  <strong>一句话或一张图，养一只自己的桌宠。</strong><br>
   让紫苑陪你喝茶，让天子给你打气，或用 Gemini 做一只自己的桌宠。
 </p>
 
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="#快速开始">快速开始</a>　·　<a href="#双宠同屏">双宠同屏</a>　·　<a href="#制作角色">制作角色</a>　·　<a href="#看屏与对话">看屏与对话</a>
+  <a href="#把这段话发给-gemini-或-antigravity">一句话创建</a>　·　<a href="#快速开始">快速开始</a>　·　<a href="#双宠同屏">双宠同屏</a>　·　<a href="#制作角色">制作角色</a>　·　<a href="#看屏与对话">看屏与对话</a>
 </p>
 
 <table align="center">
@@ -40,6 +40,18 @@
     </td>
   </tr>
 </table>
+
+## 把这段话发给 Gemini 或 Antigravity
+
+复制下面这段，最后一行换成你想要的角色。也可以直接附一张参考图。
+
+```text
+https://github.com/star-plucking/chibi-pet-forge
+请先读仓库根目录的 GEMINI.md，帮我画好动作、写好台词、配置并启动桌宠。
+我想要一只叫栗子的橘色小狐狸，戴蓝围巾，嘴硬心软，看我加班就催我睡觉。
+```
+
+能操作本机的 AI 会按[创建指南](GEMINI.md)完成配置和启动。自带生图工具的 Agent 可以直接画，无需另配 Gemini API Key。普通聊天窗口可以帮你准备角色文件，无法直接操作你的电脑。
 
 ## 快速开始
 

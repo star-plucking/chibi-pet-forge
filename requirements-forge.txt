@@ -1,5 +1,2 @@
-PyQt5>=5.15.10
+-r requirements-pack.txt
 google-genai>=3.8.0
-Pillow>=10.0.0
-numpy>=1.24.0
-scipy>=1.10.0

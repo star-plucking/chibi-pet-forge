@@ -15,6 +15,7 @@ from typing import Dict, List, Optional, Tuple
 if os.environ.get("XDG_SESSION_TYPE", "").lower() == "wayland" and "QT_QPA_PLATFORM" not in os.environ:
     os.environ["QT_QPA_PLATFORM"] = "xcb"
 
+import PyQt5
 from PyQt5.QtCore import QLockFile, QPoint, QPointF, QRectF, Qt, QTimer, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QFontMetricsF, QIcon, QPainter, QPen, QPixmap, QPolygonF, QRadialGradient
 from PyQt5.QtWidgets import QAction, QApplication, QMenu, QMessageBox, QSystemTrayIcon, QWidget
@@ -104,6 +105,8 @@ class ChibiPetWindow(QWidget):
         self._load_sprites()
         self._rebuild_cache()
 
+        if sys.platform == "darwin":
+            self.setAttribute(Qt.WA_MacAlwaysShowToolWindow, True)
         self.setAcceptDrops(False)
         self.setAttribute(Qt.WA_TranslucentBackground, True)
         self.setFocusPolicy(Qt.StrongFocus)
@@ -693,6 +696,9 @@ def run_character(target: Path | str) -> int:
     manifest = load_character(target)
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
     QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
+    if sys.platform == "darwin":
+        # Qt 5 can replace non-ASCII path components with question marks.
+        QApplication.addLibraryPath(str(Path(PyQt5.__file__).parent / "Qt5" / "plugins"))
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
 

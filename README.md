@@ -3,7 +3,7 @@
 <h1 align="center">ChibiPet Forge</h1>
 
 <p align="center">
-  <strong>Turn one character image into a desktop companion.</strong><br>
+  <strong>Turn a sentence or a picture into a desktop companion.</strong><br>
   Share tea with Shion, let Tenshi cheer you on, or make your own pet with Gemini.
 </p>
 
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a>　·　<a href="#two-pets">Two pets</a>　·　<a href="#make-a-pet">Make a pet</a>　·　<a href="#screen-commentary">Screen commentary</a>
+  <a href="#send-this-to-gemini-or-antigravity">Create by chat</a>　·　<a href="#quick-start">Quick start</a>　·　<a href="#two-pets">Two pets</a>　·　<a href="#make-a-pet">Make a pet</a>　·　<a href="#screen-commentary">Screen commentary</a>
 </p>
 
 <table align="center">
@@ -40,6 +40,18 @@
     </td>
   </tr>
 </table>
+
+## Send this to Gemini or Antigravity
+
+Copy the prompt and replace the last line with your idea. You can attach a picture, too. [简体中文示例](README.zh-CN.md#把这段话发给-gemini-或-antigravity)
+
+```text
+https://github.com/star-plucking/chibi-pet-forge
+Read GEMINI.md at the repository root. Draw the poses, write the dialogue, set up the pet and launch it for me.
+I want an orange fox called Chestnut. She wears a blue scarf and pretends not to care when she tells me to go to bed.
+```
+
+An agent with local tools can follow the [creation guide](GEMINI.md) and run your pet. Agents with image generation built in can draw the sprites without a separate Gemini API key. A chat-only assistant can help prepare files but cannot launch apps on your computer.
 
 ## Quick start
 
